@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Five-Machine Code Reconciliation | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="Case study: a read-only, evidence-first reconciliation of 16 projects across a public code host, a self-hosted Git server, and five machines, with every report checked by hash."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">Case study · December 2026</p>
+        <h1>Five-machine code reconciliation</h1>
+        <p class="lead">
+          Before splitting a growing platform into separate projects, I checked where every line of code actually lived. One
+          read-only prompt went to five machines, each project got one report per machine, and every report was checked by hash
+          after filing. Nothing was lost, and the work that lived in only one place is now on a short, ordered rescue list.
+        </p>
+        <div class="cta-row" aria-label="Reconciliation case study actions">
+          <a class="button primary" href="#proof">Review proof</a>
+          <a class="button" href="#method">Method</a>
+          <a class="button" href="#findings">What the review found</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Problem</p>
+          <h2>Cleaning up without evidence risks deleting the only copy of something.</h2>
+        </div>
+        <p>
+          After months of building on several home-lab machines, the same projects existed in many places: a public code host, a
+          self-hosted Git server, and working copies on each machine. Some copies had commits that were never pushed. Some
+          projects lived on one machine only. Nobody, including me, could say with evidence which copy was the real one.
+        </p>
+        <p>
+          Cleaning up without that answer risks deleting the only copy of something. So the rule was: look first, change
+          nothing, then decide.
+        </p>
+      </section>
+
+      <section id="method" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Method</p>
+            <h2>Five steps, all read-only.</h2>
+          </div>
+          <div class="card-grid">
+            <article class="card">
+              <h3>One prompt, every machine</h3>
+              <p>The same read-only prompt went to an AI agent session on each of the five machines. It could read Git state and
+              list folders. It could not pull, push, commit or delete.</p>
+            </article>
+            <article class="card">
+              <h3>One report per project</h3>
+              <p>Each machine filed one report for every project in the index, in a shared format that names the writer and the
+              time, with a verdict of CLEAN, NEEDS-DECISION, NOTHING-HERE or BLOCKED.</p>
+            </article>
+            <article class="card">
+              <h3>Filed to evidence folders, then checked</h3>
+              <p>Each machine published its reports with a checksum file. Every copy was read back and compared by SHA-256
+              before it counted.</p>
+            </article>
+            <article class="card">
+              <h3>Side-by-side per project</h3>
+              <p>For each project, the public host, the self-hosted server and every machine's copy were compared branch by
+              branch.</p>
+            </article>
+            <article class="card">
+              <h3>A decision folder per project</h3>
+              <p>Each project got a written decision record (what was found, what is proposed, why). Every record is marked
+              PROPOSED and leaves the decision line blank for the operator.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="proof" class="section container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Proof evidence</p>
+            <h2>16 projects, 112 reports, every filed copy read back by hash.</h2>
+            <p>The numbers come from the filed reports and decision records, not from memory.</p>
+            <p>
+              A second round asked each machine to describe its own services and scheduled jobs against one shared schema. Four
+              of five passed the schema on the first try. The fifth (Windows) had the right data in the wrong shape, which is
+              now a schema fix, not a mystery.
+            </p>
+          </div>
+          <aside class="proof-card" aria-label="Reconciliation proof summary">
+            <h3>Reconciliation proof snapshot</h3>
+            <dl class="metrics-list">
+              <div><dt>Machines</dt><dd>5 (four Linux, one Windows)</dd></div>
+              <div><dt>Projects reconciled</dt><dd>16</dd></div>
+              <div><dt>Project reports filed</dt><dd>112 (80 from machines, 32 from two planning-side AI reviewers)</dd></div>
+              <div><dt>Git working copies examined</dt><dd>more than 290</dd></div>
+              <div><dt>Reports read back by hash</dt><dd>every filed copy</dd></div>
+              <div><dt>Side-by-side decision records</dt><dd>16</dd></div>
+              <div><dt>Work lost</dt><dd>none found</dd></div>
+              <div><dt>Rescue and mirror items</dt><dd>12, ordered, each pushed only on its own operator approval</dd></div>
+              <div><dt>Pushes or deletions during the review</dt><dd>0</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="findings" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">What the review found</p>
+            <h2>Most projects were clean. A few had work in only one place.</h2>
+          </div>
+          <ul class="check-list">
+            <li>One small service existed only on one machine, with no remote at all.</li>
+            <li>Several machines held commits that no server had.</li>
+            <li>One hosted copy was seven commits behind the self-hosted server.</li>
+            <li>Two repositories lived only on the self-hosted server, with no off-site copy.</li>
+            <li>Most projects were clean: the servers agreed and the machine copies held nothing unique.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Governance</p>
+          <h2>Agents draft and propose. The operator decides.</h2>
+        </div>
+        <ul class="check-list">
+          <li><strong>Read-only first:</strong> the whole round gathered information only. No pulls, no pushes, no cleanup.</li>
+          <li><strong>The operator decides:</strong> agents draft and propose; every push, mirror or deletion has its own decision line that only I sign.</li>
+          <li><strong>Process weight:</strong> reversible work on my own things stays light. Changes to machines, records, security or shared work need my explicit word each time.</li>
+        </ul>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">Current limitations</p>
+        <h2>What this does not claim.</h2>
+        <ul class="check-list caveat-list">
+          <li>It does not claim every folder was searched. Network mounts, container guests and one Windows working folder were out of scope or still unknown.</li>
+          <li>Machine counts are what each machine reported; they were not re-counted by hand.</li>
+          <li>The review itself pushed nothing. Each rescue item is pushed only on its own operator approval, one machine at a time.</li>
+          <li>It is not a backup or restore test.</li>
+        </ul>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What went wrong</p>
+        <h2>Two gaps that changed the method.</h2>
+        <ul class="check-list caveat-list">
+          <li>The first search stayed on one filesystem and missed copies on separate data disks. One machine caught this itself; a follow-up search found more copies, and the next format version fixes the search.</li>
+          <li>Reports did not record which AI model wrote them. The proposed next format adds the writer's model and tool version.</li>
+        </ul>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">Future direction</p>
+        <h2>Not built yet.</h2>
+        <ul class="check-list">
+          <li>Run the same review monthly as a scheduled, read-only job.</li>
+          <li>Reuse the method as a discovery pass for client projects, such as a small business's sites and repos.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
