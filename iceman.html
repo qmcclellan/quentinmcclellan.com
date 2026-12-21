@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iceman Apps Case Study | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="Iceman Apps case study: two live football apps on Azure and AWS, sharing one serverless feedback API."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a aria-current="page" href="iceman.html">Iceman Apps</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">Live apps · Azure and AWS</p>
+        <h1>Iceman Apps: two football apps on two clouds, one shared feedback API.</h1>
+        <p class="lead">
+          Iceman QB Cards helps a quarterback drill coverages, concepts and reads on a phone. Iceman Coach Playbook gives
+          coaches a sideline playbook with a diagram editor and call sheet. Both are live, need no sign-in, and send feedback
+          to one serverless API on AWS.
+        </p>
+        <div class="cta-row" aria-label="Iceman Apps case study actions">
+          <a class="button primary" href="https://wonderful-hill-0eb6cc610.8.azurestaticapps.net" target="_blank" rel="noopener noreferrer">Open QB Cards</a>
+          <a class="button primary" href="https://main.d3ej1yj78smsy7.amplifyapp.com" target="_blank" rel="noopener noreferrer">Open Coach Playbook</a>
+          <a class="button" href="#architecture">How it's built</a>
+          <a class="button" href="https://github.com/qmcclellan/iceman-qb-cards" target="_blank" rel="noopener noreferrer">QB Cards on GitHub</a>
+          <a class="button" href="https://github.com/qmcclellan/iceman-coaching-app" target="_blank" rel="noopener noreferrer">Coach Playbook on GitHub</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Problem</p>
+          <h2>Players and coaches need football knowledge in their hands, fast, with nothing to install.</h2>
+        </div>
+        <p>
+          A quarterback has to read a defense in seconds, and most practice happens away from the field. Coaches carry
+          playbooks and call sheets on paper. I wanted tools that open in any phone or tablet browser, work without accounts,
+          and cost nothing to host, and I used them to learn cloud hosting and CI/CD on both Azure and AWS.
+        </p>
+      </section>
+
+      <section id="architecture" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Architecture</p>
+            <h2>Static apps on two clouds, deployed from GitHub, with one serverless back end.</h2>
+          </div>
+          <div class="module-grid" aria-label="Iceman Apps components">
+            <article>
+              <strong>Iceman QB Cards</strong>
+              <span>One HTML file, no framework. Hosted on Azure Static Web Apps; GitHub Actions redeploys on every push to main and builds preview sites for pull requests.</span>
+            </article>
+            <article>
+              <strong>Iceman Coach Playbook</strong>
+              <span>One HTML file for tablets. Hosted on AWS Amplify Hosting, connected to GitHub for automatic deploys from main.</span>
+            </article>
+            <article>
+              <strong>Feedback API</strong>
+              <span>API Gateway (HTTP API) in front of a Node.js Lambda that writes to DynamoDB. Both apps post to it.</span>
+            </article>
+            <article>
+              <strong>Security</strong>
+              <span>Origin allowlist and CORS limited to the two app sites, input validation and size limits, request throttling, and an IAM role that can only write to one table.</span>
+            </article>
+            <article>
+              <strong>Cost guardrails</strong>
+              <span>Free hosting tiers, a zero-spend AWS budget alert, short log retention, and DynamoDB sized to the always-free tier.</span>
+            </article>
+            <article>
+              <strong>Data on the device</strong>
+              <span>Progress, plays and call sheets are saved in the browser. Coach Playbook exports and imports a JSON backup.</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="proof" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Proof</p>
+          <h2>Two live apps, public code, and an API tested end to end.</h2>
+        </div>
+        <div class="split">
+          <div>
+            <h4>QB Cards</h4>
+            <ul class="check-list">
+              <li>73 cards in 7 decks, from reading safeties to progressions and disguised coverages</li>
+              <li>Three levels and a 3 second rapid fire mode for game-speed decisions</li>
+              <li>Missed cards come back for review at the end of a session</li>
+            </ul>
+            <h4>Coach Playbook</h4>
+            <ul class="check-list">
+              <li>Add, edit and search plays; diagram editor with formations, routes and drag to move</li>
+              <li>Call sheet grouped by situation, printable on paper</li>
+              <li>Game log with yards, touchdowns and turnovers per play call</li>
+            </ul>
+            <h4>Lessons from building it</h4>
+            <ul class="check-list">
+              <li>Traced a 400 "unknown app" error to a capital letter in an environment variable; the check is case-sensitive.</li>
+              <li>Moved the Lambda off a broad power-user role onto its own role with one permission.</li>
+              <li>Tested the API from AWS CloudShell: an allowed site gets 201, an unknown site gets 403.</li>
+            </ul>
+          </div>
+          <aside class="proof-card" aria-label="Iceman Apps proof summary">
+            <h3>Iceman Apps proof snapshot</h3>
+            <dl class="metrics-list">
+              <div><dt>Live apps</dt><dd>2, no sign-in</dd></div>
+              <div><dt>Clouds</dt><dd>Azure Static Web Apps; AWS Amplify, Lambda, API Gateway, DynamoDB</dd></div>
+              <div><dt>CI/CD</dt><dd>GitHub Actions; Amplify auto-deploy</dd></div>
+              <div><dt>Code</dt><dd>Public on GitHub</dd></div>
+              <div><dt>Hosting cost</dt><dd>Free tiers</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">Current limitations</p>
+        <h2>What Iceman Apps does not claim.</h2>
+        <ul class="check-list caveat-list">
+          <li>These are personal tools; no team or school deployment is claimed.</li>
+          <li>Data lives in each browser; there are no accounts and no sync between devices.</li>
+          <li>Plays in the public apps are general examples, not any team's real playbook.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
