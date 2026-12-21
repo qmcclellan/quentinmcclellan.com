@@ -186,6 +186,24 @@
         </div>
       </section>
 
+      <section id="measured-results" class="section container">
+        <div class="section-heading">
+          <h2>Measured results</h2>
+          <p>
+            These are results from my own lab, written down at the time each test ran. The code is private; the details, method and
+            limits are public in the
+            <a href="https://github.com/qmcclellan/starkgrid-core-results" target="_blank" rel="noopener noreferrer">StarkGrid Core results repo</a>.
+          </p>
+        </div>
+        <ul class="check-list">
+          <li>155 real mixed files (100 MB, 40 needing GPU OCR): all 155 queryable in 43 seconds, every file matched by its fingerprint, 0 failures. (Aug 2026)</li>
+          <li>1,000 small text documents: queryable in under two minutes, 0 failures. (Aug 2026)</li>
+          <li>GPU limit: OCR failures on an 8 GB GPU turned out to be a concurrency setting, not the hardware. With 2 workers, 100 of 100 files passed. (Aug 2026)</li>
+          <li>December 2026: clean reinstall on a second server, with a tested backup that restored with 0 differences across 2,454 files.</li>
+        </ul>
+        <p class="caveat-note">Single-server lab numbers, not production service levels.</p>
+      </section>
+
       <section id="caveats" class="section alt-section">
         <div class="container">
           <div class="section-heading">
