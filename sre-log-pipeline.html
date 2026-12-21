@@ -144,7 +144,7 @@
       <section id="operator-evidence-mcp" class="section alt-section">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow">Supporting project · Operator Evidence MCP · v0.1.1</p>
+            <p class="eyebrow">Supporting project · Operator Evidence MCP · v0.3.0</p>
             <h2>Read-only incident evidence access for AI clients.</h2>
           </div>
           <div class="split">
@@ -164,7 +164,7 @@
                 <li>All tools are read-only. No write, create, delete, or execute tools exist in the contract.</li>
                 <li>Slug and path validation on all source and run_id parameters — tested in <code>test_store.py</code>.</li>
                 <li>Results are bounded: <code>limit</code> parameters and truncation prevent unbounded response growth.</li>
-                <li>Version reported via MCP <code>serverInfo</code> — tested in <code>test_incident_store.py</code>.</li>
+                <li>Version reported via MCP <code>serverInfo</code> — tested in <code>test_store.py</code>.</li>
               </ul>
               <div class="cta-row" aria-label="Operator Evidence MCP actions">
                 <a class="button" href="https://github.com/qmcclellan/operator-evidence-mcp-public" target="_blank" rel="noopener noreferrer" aria-label="View Operator Evidence MCP on GitHub">View on GitHub</a>
@@ -173,12 +173,12 @@
             <aside class="proof-card" aria-label="Operator Evidence MCP proof summary">
               <h3>Operator Evidence MCP proof snapshot</h3>
               <dl class="metrics-list">
-                <div><dt>Version</dt><dd>v0.1.1</dd></div>
-                <div><dt>Tool count</dt><dd>9 tools</dd></div>
+                <div><dt>Version</dt><dd>v0.3.0</dd></div>
+                <div><dt>Tool count</dt><dd>13 tools</dd></div>
                 <div><dt>Write tools</dt><dd>None — read-only contract</dd></div>
-                <div><dt>Test files</dt><dd>2 (test_store.py, test_incident_store.py)</dd></div>
+                <div><dt>Test files</dt><dd>3 (test_store.py, test_incident_store.py, test_hermes_bench_store.py)</dd></div>
               </dl>
-              <h4>Tool contract (v0.1.1)</h4>
+              <h4>Tool contract (v0.3.0)</h4>
               <ul class="check-list">
                 <li><code>list_sources</code></li>
                 <li><code>search_evidence</code></li>
@@ -189,6 +189,10 @@
                 <li><code>list_incident_runs</code></li>
                 <li><code>get_incident_summary</code></li>
                 <li><code>get_incident</code></li>
+                <li><code>list_hermes_benchmark_runs</code></li>
+                <li><code>get_latest_hermes_benchmark</code></li>
+                <li><code>get_hermes_benchmark_summary</code></li>
+                <li><code>get_hermes_stage_latency</code></li>
               </ul>
             </aside>
           </div>
