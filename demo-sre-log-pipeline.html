@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SRE Log Pipeline Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of SRE Log Pipeline: a messy JSONL log becomes a small summary with counts, bad-line totals and trace samples."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · Python · incident evidence</p>
+        <h1>SRE Log Pipeline: from a messy log to a summary you can share.</h1>
+        <p class="lead">Feed it a JSONL log, including lines that are broken, and it writes a small JSON summary for tools and a Markdown summary for people: counts by field, how many lines were bad, and trace IDs to follow up on.</p>
+        <div class="cta-row" aria-label="SRE Log Pipeline demo actions">
+          <a class="button primary" href="#sample-run">See the sample run</a>
+          <a class="button" href="https://github.com/qmcclellan/sre-log-pipeline-public" target="_blank" rel="noopener noreferrer">SRE Log Pipeline on GitHub</a>
+          <a class="button" href="sre-log-pipeline.html">Case study</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 The log.</strong> Four lines from a service: one healthy, one timeout, one error and one line that is not JSON at all.</li>
+          <li><strong>0:15 Run it.</strong> One command writes summary.json and summary.md.</li>
+          <li><strong>0:30 Read it.</strong> 3 good records and 1 invalid line, counted instead of crashing the run, grouped by module and error reason, with trace samples.</li>
+          <li><strong>0:45 Narrow it.</strong> Add --only-failures and the same log comes back as just the 2 problem records.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/sre-log-pipeline.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/sre-log-pipeline.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - The four-line input file next to the command
+           - summary.md rendered as Markdown
+           - The --only-failures result
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>Real output from the public code.</h2>
+          </div>
+          <p>Run on Dec 21, 2026 from the public repo at commit 74f7ae6, using the example input from the README.</p>
+          <h4>The input, including one broken line</h4>
+          <pre class="demo-terminal" aria-label="The input, including one broken line"><code>$ cat service-events.jsonl
+{&quot;traceId&quot;:&quot;trace-1&quot;,&quot;module&quot;:&quot;api&quot;,&quot;status&quot;:&quot;ok&quot;}
+{&quot;traceId&quot;:&quot;trace-2&quot;,&quot;module&quot;:&quot;worker&quot;,&quot;error&quot;:{&quot;reason&quot;:&quot;timeout&quot;}}
+not-json
+{&quot;traceId&quot;:&quot;trace-3&quot;,&quot;module&quot;:&quot;worker&quot;,&quot;level&quot;:&quot;ERROR&quot;}</code></pre>
+          <h4>Run it</h4>
+          <pre class="demo-terminal" aria-label="Run it"><code>$ python -m src.sre_log_pipeline.main --input service-events.jsonl \
+    --output summary.json --markdown-output summary.md
+Markdown summary written: summary.md
+Summary written: summary.json
+Total records: 3
+Invalid records: 1</code></pre>
+          <h4>The summary a person reads</h4>
+          <pre class="demo-terminal" aria-label="The summary a person reads"><code>$ cat summary.md
+# SRE Log Pipeline Summary
+
+- Total records: 3
+- Invalid records: 1
+
+## Group: `module`
+
+| Value | Count |
+|---|---:|
+| worker | 2 |
+| api | 1 |
+
+## Group: `error.reason`
+
+| Value | Count |
+|---|---:|
+| unknown | 2 |
+| timeout | 1 |
+
+## Trace Samples
+
+- `trace-1`
+- `trace-2`
+- `trace-3`</code></pre>
+          <h4>Only the failures (key fields from failures.json)</h4>
+          <pre class="demo-terminal" aria-label="Only the failures (key fields from failures.json)"><code>$ python -m src.sre_log_pipeline.main --input service-events.jsonl \
+    --only-failures --output failures.json
+Summary written: failures.json
+Total records: 3
+Invalid records: 1
+
+{
+  &quot;totalRecords&quot;: 3,
+  &quot;includedRecords&quot;: 2,
+  &quot;filteredRecords&quot;: 1,
+  &quot;invalidRecords&quot;: 1,
+  &quot;onlyFailures&quot;: true,
+  &quot;groups&quot;: {
+    &quot;error.reason&quot;: { &quot;timeout&quot;: 1, &quot;unknown&quot;: 1 },
+    &quot;module&quot;: { &quot;worker&quot;: 2 }
+  },
+  &quot;traceSamples&quot;: [&quot;trace-2&quot;, &quot;trace-3&quot;]
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Python 3 only, no extra packages to run it.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/sre-log-pipeline-public.git
+cd sre-log-pipeline-public
+python -m src.sre_log_pipeline.main \
+    --input tests/fixtures/starkgrid_incidents.jsonl \
+    --output /tmp/summary.json --markdown-output /tmp/summary.md
+cat /tmp/summary.md
+python -m pip install pytest &amp;&amp; python -m pytest -q</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>The sample logs are made up; no real incident data is in the repo.</li>
+          <li>The last block shows the key fields of failures.json, not the whole file.</li>
+          <li>Large-file mode scans the tail of a file within a byte limit; it is not a streaming log platform.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forge Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of Forge: one command creates a project with tests, docs, Docker and Jenkins files, then Forge checks it."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · Python CLI · developer platform</p>
+        <h1>Forge: one command, a ready-to-work project.</h1>
+        <p class="lead">Forge creates a new project from a template with the folder layout, README, runbook, smoke test, Dockerfile and Jenkinsfile already in place, then inspects it and tells you what is there and what is missing.</p>
+        <div class="cta-row" aria-label="Forge demo actions">
+          <a class="button primary" href="#sample-run">See the sample run</a>
+          <a class="button" href="https://github.com/qmcclellan/forge" target="_blank" rel="noopener noreferrer">Forge on GitHub</a>
+          <a class="button" href="forge.html">Forge case study</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 Create.</strong> Run forge new with the python-worker template, Docker and Jenkins turned on.</li>
+          <li><strong>0:15 Look.</strong> List the 12 files it wrote: package, smoke test, runbook, talk track, Dockerfile, Jenkinsfile and a .forge/project.json receipt.</li>
+          <li><strong>0:30 Inspect.</strong> Run forge project inspect. Every check is true except Git, because this run skipped --git-init.</li>
+          <li><strong>0:45 Test.</strong> Run the generated smoke test inside the new project. It passes on the first try.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/forge.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/forge.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - Terminal after forge new, with the file list
+           - forge project inspect output
+           - The generated README.md open in an editor
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>Real output from the public code.</h2>
+          </div>
+          <p>Run on Dec 21, 2026 from the public repo at commit 77b0fd2. Folder paths are shortened to ./gen; nothing else is changed.</p>
+          <h4>Create a project</h4>
+          <pre class="demo-terminal" aria-label="Create a project"><code>$ python3 -m forge.cli new &quot;demo-worker&quot; --template python-worker \
+    --output-dir ./gen --description &quot;A small demo worker.&quot; \
+    --with-docker --with-jenkins
+Created project: ./gen/demo-worker</code></pre>
+          <h4>What it wrote</h4>
+          <pre class="demo-terminal" aria-label="What it wrote"><code>$ find gen/demo-worker -type f | sort
+gen/demo-worker/.forge/project.json
+gen/demo-worker/.gitignore
+gen/demo-worker/Dockerfile
+gen/demo-worker/Jenkinsfile
+gen/demo-worker/README.md
+gen/demo-worker/docker-compose.yml
+gen/demo-worker/docs/interview-talk-track.md
+gen/demo-worker/docs/runbook.md
+gen/demo-worker/pyproject.toml
+gen/demo-worker/src/demo_worker/__init__.py
+gen/demo-worker/src/demo_worker/main.py
+gen/demo-worker/tests/test_smoke.py</code></pre>
+          <h4>Inspect it</h4>
+          <pre class="demo-terminal" aria-label="Inspect it"><code>$ python3 -m forge.cli project inspect gen/demo-worker
+{
+  &quot;checks&quot;: {
+    &quot;docker_compose&quot;: true,
+    &quot;dockerfile&quot;: true,
+    &quot;forge_metadata&quot;: true,
+    &quot;git_remote&quot;: false,
+    &quot;git_repo&quot;: false,
+    &quot;interview_talk_track&quot;: true,
+    &quot;jenkinsfile&quot;: true,
+    &quot;pyproject&quot;: true,
+    &quot;readme&quot;: true,
+    &quot;runbook&quot;: true,
+    &quot;tests&quot;: true
+  },
+  &quot;path&quot;: &quot;./gen/demo-worker&quot;
+}</code></pre>
+          <h4>Run its smoke test</h4>
+          <pre class="demo-terminal" aria-label="Run its smoke test"><code>$ cd gen/demo-worker &amp;&amp; python3 -m pytest -q
+.                                                       [100%]
+1 passed in 0.01s</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Python 3 and pytest are all you need.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/forge.git
+cd forge
+python3 -m forge.cli new &quot;demo-worker&quot; --template python-worker \
+    --output-dir ./gen --description &quot;A small demo worker.&quot; \
+    --with-docker --with-jenkins
+python3 -m forge.cli project inspect gen/demo-worker
+python3 -m forge.cli doctor
+cd gen/demo-worker &amp;&amp; python3 -m pip install pytest &amp;&amp; python3 -m pytest -q</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>The Nexus template publishing and pulling shown on the case study page needs a Nexus server; this demo skips it.</li>
+          <li>The generated project is a starting point with one smoke test, not a finished service.</li>
+          <li>Forge is a personal developer tool used in my lab, not a product with outside users.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

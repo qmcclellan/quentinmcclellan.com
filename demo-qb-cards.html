@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iceman QB Cards Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of Iceman QB Cards: a live flashcard app that drills a quarterback on coverages, concepts and reads."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · live app · Azure</p>
+        <h1>Iceman QB Cards: a quarterback&#x27;s wristband card, on a phone.</h1>
+        <p class="lead">QB Cards drills coverages, pass concepts and reads in short sessions with no sign-in. It is live on Azure Static Web Apps and redeploys from GitHub on every push.</p>
+        <div class="cta-row" aria-label="Iceman QB Cards demo actions">
+          <a class="button primary" href="https://wonderful-hill-0eb6cc610.8.azurestaticapps.net" target="_blank" rel="noopener noreferrer">Open QB Cards</a>
+          <a class="button" href="https://github.com/qmcclellan/iceman-qb-cards" target="_blank" rel="noopener noreferrer">QB Cards on GitHub</a>
+          <a class="button" href="iceman.html">Iceman Apps case study</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 Open it.</strong> Open the live app on a phone. No account, nothing to install.</li>
+          <li><strong>0:15 Pick a deck.</strong> Choose a level and a deck, such as Coverages, and answer a few cards with Got it or Missed it.</li>
+          <li><strong>0:30 Rapid fire.</strong> Switch on the 3 second clock for game-speed decisions.</li>
+          <li><strong>0:45 Review.</strong> End the session and the missed cards come back for review.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/qb-cards.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/qb-cards.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - One card on a phone screen
+           - The deck and level picker
+           - Rapid fire with the clock running
+           - The end-of-session review of missed cards
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>What&#x27;s in the app today.</h2>
+          </div>
+          <p>Taken from the public repo at commit 447f4e8, Dec 21, 2026. The live link opens the same version.</p>
+          <h4>Content and features</h4>
+          <pre class="demo-terminal" aria-label="Content and features"><code>Cards:     73, in 7 decks
+Decks:     Basics, Coverages, Concepts, Matchups, Disguise, Progressions, Picture
+Levels:    3, from reading safeties up to progressions and disguised coverages
+Modes:     normal and rapid fire (3 second clock)
+Review:    missed cards return at the end of a session
+Saved:     progress stays in the browser on that device</code></pre>
+          <h4>How it ships</h4>
+          <pre class="demo-terminal" aria-label="How it ships"><code>Code:      one index.html, no framework, no build step
+Hosting:   Azure Static Web Apps, free plan
+Deploys:   GitHub Actions on every push to main, preview sites for pull requests
+Feedback:  shared AWS API Gateway + Lambda + DynamoDB service</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Or run it on your own machine.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/iceman-qb-cards.git
+cd iceman-qb-cards
+python3 -m http.server 8080
+# then open http://localhost:8080</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>It is a personal tool built for one young quarterback; no team or school rollout is claimed.</li>
+          <li>Progress is saved per browser, with no accounts or sync.</li>
+          <li>The football content is general teaching material, not any team&#x27;s playbook.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

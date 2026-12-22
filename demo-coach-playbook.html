@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iceman Coach Playbook Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of Iceman Coach Playbook: a live sideline playbook with a diagram editor, call sheet and game log."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · live app · AWS</p>
+        <h1>Iceman Coach Playbook: draw a play, call it, log the result.</h1>
+        <p class="lead">A playbook for a tablet on the sideline. Coaches draw plays, group them into a call sheet by situation, and log each call during a game. It is live on AWS Amplify with no sign-in.</p>
+        <div class="cta-row" aria-label="Iceman Coach Playbook demo actions">
+          <a class="button primary" href="https://main.d3ej1yj78smsy7.amplifyapp.com" target="_blank" rel="noopener noreferrer">Open Coach Playbook</a>
+          <a class="button" href="https://github.com/qmcclellan/iceman-coaching-app" target="_blank" rel="noopener noreferrer">Coach Playbook on GitHub</a>
+          <a class="button" href="iceman.html">Iceman Apps case study</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 Open it.</strong> Nine example plays, such as Smash, Mesh and Inside Zone, load on first open.</li>
+          <li><strong>0:15 Draw a play.</strong> Start from a formation like Trips Right, add a route and drag a player. The route moves with the player.</li>
+          <li><strong>0:30 Build the call sheet.</strong> Put plays under situations such as Openers, 3rd and short and Red zone. It prints as a paper call sheet.</li>
+          <li><strong>0:45 Log a call.</strong> Tap a play on the call sheet, enter down, distance and yards, and see yards and results per call in the game review.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/coach-playbook.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/coach-playbook.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - The playbook list with the nine example plays
+           - The diagram editor mid-edit
+           - The call sheet grouped by situation
+           - The game review table
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>What&#x27;s in the app today.</h2>
+          </div>
+          <p>Taken from the public repo at commit 7e265eb and the Iceman Apps case study page, Dec 21, 2026.</p>
+          <h4>Content and features</h4>
+          <pre class="demo-terminal" aria-label="Content and features"><code>Plays:        add, edit, duplicate, delete; search and filter by side, type, formation, scheme, position
+Diagrams:     Spread 2x2, Trips Right, I-Form, 4-3 Base, Nickel 4-2-5; tap to add, draw routes, drag, erase
+Call sheet:   plays grouped by situation, reorder and rename, printable
+Game log:     down, distance, result, yards; calls, average, TDs and turnovers per play
+Backup:       export and import everything as one JSON file
+Examples:     9 plays load on first open</code></pre>
+          <h4>How it ships</h4>
+          <pre class="demo-terminal" aria-label="How it ships"><code>Code:      one index.html, no framework, no build step
+Hosting:   AWS Amplify Hosting, auto-deploy from GitHub main
+Feedback:  API Gateway (HTTP API) + Node.js Lambda + DynamoDB, shared with QB Cards</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Or run it on your own machine.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/iceman-coaching-app.git
+cd iceman-coaching-app
+python3 -m http.server 8080
+# then open http://localhost:8080</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>The example plays are general football, not any team&#x27;s real playbook.</li>
+          <li>Data lives in the browser on one device; export a backup to move it.</li>
+          <li>No team or school deployment is claimed.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

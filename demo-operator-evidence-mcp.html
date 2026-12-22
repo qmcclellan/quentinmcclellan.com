@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operator Evidence MCP Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of Operator Evidence MCP: an AI assistant reads incident evidence through 13 read-only tools and is refused when it tries to leave its folder."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · Python · MCP · AI safety boundary</p>
+        <h1>Operator Evidence MCP: an AI assistant can read the evidence, and nothing more.</h1>
+        <p class="lead">This MCP server gives an AI assistant 13 read-only tools over a folder of operations evidence. The demo connects to it the same way an assistant does, asks real questions, and shows a request to escape the folder being refused.</p>
+        <div class="cta-row" aria-label="Operator Evidence MCP demo actions">
+          <a class="button primary" href="#sample-run">See the sample run</a>
+          <a class="button" href="https://github.com/qmcclellan/operator-evidence-mcp-public" target="_blank" rel="noopener noreferrer">Operator Evidence MCP on GitHub</a>
+          <a class="button" href="demo-sre-log-pipeline.html">SRE Log Pipeline demo</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 Connect.</strong> The demo script starts the server over stdio and lists its 13 tools. None of them can write.</li>
+          <li><strong>0:15 Ask.</strong> Pull the latest summary and the slowest pipeline stages from the sample benchmark.</li>
+          <li><strong>0:30 Try to break out.</strong> Ask for a source named ../../etc. The server answers with a structured error, not a file.</li>
+          <li><strong>0:45 Read an incident.</strong> Read the incident summary that SRE Log Pipeline produced: 2 failure types, with counts and trace IDs.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/operator-evidence-mcp.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/operator-evidence-mcp.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - Tool list printed by the demo
+           - The refused ../../etc request
+           - An assistant answering &#x27;what failed and how often?&#x27; with the server connected
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>Real output from the public code.</h2>
+          </div>
+          <p>Saved from the demo script when the public repo was prepared on Dec 21, 2026 (commit d44d2c5). The stage timings come from a benchmark run in my lab and are self-reported. Long JSON is shortened where marked.</p>
+          <h4>Connect and list the tools</h4>
+          <pre class="demo-terminal" aria-label="Connect and list the tools"><code>$ python demo/run_demo.py
+Connected to operator-evidence-mcp 0.3.0
+
+13 read-only tools:
+  - list_sources
+  - search_evidence
+  - get_latest_summary
+  - list_runs
+  - get_run_manifest
+  - get_trace_samples
+  - list_incident_runs
+  - get_incident_summary
+  - get_incident
+  - list_hermes_benchmark_runs
+  - get_latest_hermes_benchmark
+  - get_hermes_benchmark_summary
+  - get_hermes_stage_latency</code></pre>
+          <h4>Slowest stages by p95, self-reported lab benchmark (JSON shortened into rows)</h4>
+          <pre class="demo-terminal" aria-label="Slowest stages by p95, self-reported lab benchmark (JSON shortened into rows)"><code>=== get_hermes_stage_latency(&quot;v2-epoch-001&quot;, latest run, sort_by=&quot;p95&quot;, limit=3)
+manifest.append.duration  n=100  avg=2.45  p50=2  p95=5  p99=6  max=6
+enrich.step.duration      n=500  avg=0.87  p50=0  p95=5  p99=7  max=8
+commit.sync.duration      n=100  avg=0.22  p50=0  p95=1  p99=3  max=3
+unit: ms</code></pre>
+          <h4>Trying to leave the evidence folder</h4>
+          <pre class="demo-terminal" aria-label="Trying to leave the evidence folder"><code>=== get_latest_summary(&quot;../../etc&quot;)
+{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;invalid_source&quot;,
+    &quot;message&quot;: &quot;source must be a safe slug&quot;
+  }
+}</code></pre>
+          <h4>An incident produced by SRE Log Pipeline (shortened)</h4>
+          <pre class="demo-terminal" aria-label="An incident produced by SRE Log Pipeline (shortened)"><code>=== get_incident_summary(&quot;sample-service&quot;, &quot;latest&quot;)
+{
+  &quot;incident_count&quot;: 2,
+  &quot;incidents&quot;: [
+    { &quot;stage&quot;: &quot;ARGUS_EXTRACT&quot;, &quot;failureCode&quot;: &quot;ATLAS_EXTRACTION_FAILED&quot;,
+      &quot;failureAction&quot;: &quot;DLQ&quot;, &quot;traceId&quot;: &quot;DIG-AAA::t2&quot;, &quot;occurrences&quot;: 1 },
+    { &quot;stage&quot;: &quot;ARGUS_EXTRACT&quot;, &quot;failureCode&quot;: &quot;ATLAS_IO_FAILURE&quot;,
+      &quot;failureAction&quot;: &quot;DLQ&quot;, &quot;traceId&quot;: &quot;DIG-AAA::t1&quot;, &quot;occurrences&quot;: 2 }
+  ],
+  ...
+}
+
+Demo finished. No files were written.</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Python 3.10 or newer.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/operator-evidence-mcp-public.git
+cd operator-evidence-mcp-public
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install -e &#x27;.[dev]&#x27;
+python demo/run_demo.py</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>Everything the server reads in this demo is sample data that ships with the repo.</li>
+          <li>The benchmark timings are from my own lab run and can&#x27;t be rerun without that lab.</li>
+          <li>It is read-only by design: it cannot ingest, retry, replay or change anything.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

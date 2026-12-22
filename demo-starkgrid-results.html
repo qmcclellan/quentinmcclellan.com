@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StarkGrid Core Results Demo | Quentin McClellan</title>
+    <meta
+      name="description"
+      content="One-minute demo of the StarkGrid Core results repo: check every result file&#x27;s hash and the public-safety scan yourself."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html" aria-label="Quentin McClellan portfolio home">Quentin McClellan</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="sre-log-pipeline.html">SRE Log Pipeline</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a aria-current="page" href="demos.html">Demos</a>
+          <a href="mailto:contact@quentinmcclellan.com">Email</a>
+          <a href="https://www.linkedin.com/in/quentinmmcclellan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">1-minute demo · evidence you can check</p>
+        <h1>StarkGrid Core: check my results yourself in a minute.</h1>
+        <p class="lead">The StarkGrid Core code is private, so the results repo is built to be checked. Every result, method and evidence file is pinned by a SHA-256 hash, and a safety scan looks for anything private before each push. Both run in seconds on your own machine.</p>
+        <div class="cta-row" aria-label="StarkGrid Core results demo actions">
+          <a class="button primary" href="#sample-run">See the sample run</a>
+          <a class="button" href="https://github.com/qmcclellan/starkgrid-core-results" target="_blank" rel="noopener noreferrer">Results on GitHub</a>
+          <a class="button" href="starkgrid.html">StarkGrid case study</a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">The one-minute version</p>
+          <h2>Four steps, start to finish.</h2>
+        </div>
+        <ol class="check-list demo-steps">
+          <li><strong>0:00 Clone.</strong> Clone the public results repo. It holds results, method and evidence, and no Core code.</li>
+          <li><strong>0:15 Check the hashes.</strong> Run sha256sum -c SHA256SUMS. All 7 files report OK.</li>
+          <li><strong>0:30 Run the safety scan.</strong> The same scan the repo&#x27;s checks run on every push comes back clean.</li>
+          <li><strong>0:45 Read one result.</strong> Open the 155-file test: 155 of 155 files queryable in 43 seconds, with the limits listed on the same page.</li>
+        </ol>
+      </section>
+
+      <!-- VIDEO: when the screen recording is ready, save it as assets/demos/starkgrid-results.mp4
+           (under about 20 MB, 1280 wide is plenty) and remove the comment markers around this section.
+      <section class="section container compact-section">
+        <p class="eyebrow">Watch it</p>
+        <video class="demo-video" controls preload="metadata" src="assets/demos/starkgrid-results.mp4">
+          Your browser can't play this video. The sample run below shows the same steps.
+        </video>
+      </section>
+      -->
+
+      <!-- SCREENSHOTS to take for this page (save in assets/demos/, then add <img> tags here):
+           - The SHA256SUMS check with every line OK
+           - The README results table on GitHub
+           - results/01 open, showing its limits section
+      -->
+
+      <section id="sample-run" class="section alt-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sample run</p>
+            <h2>Real output from the public repo.</h2>
+          </div>
+          <p>Run on Dec 21, 2026 from the public repo at commit b477fc5. The hashes prove the files have not changed since they were published; the test results themselves are self-reported from my lab.</p>
+          <h4>Every file matches its published hash</h4>
+          <pre class="demo-terminal" aria-label="Every file matches its published hash"><code>$ sha256sum -c SHA256SUMS
+evidence/2026-08-23-read-side-demo-PUBLIC-EVIDENCE-4fc50c77.md: OK
+method/how-results-were-measured.md: OK
+results/01-mixed-real-files-155.md: OK
+results/02-scale-synthetic-100-500-1000.md: OK
+results/03-gpu-ocr-capacity.md: OK
+results/04-read-side-demo.md: OK
+results/05-december-2026-reinstall.md: OK</code></pre>
+          <h4>Nothing private in the repo</h4>
+          <pre class="demo-terminal" aria-label="Nothing private in the repo"><code>$ bash scripts/public-safety-scan.sh
+public-safety scan: clean</code></pre>
+          <h4>Results at a glance, from the repo README (self-reported lab results)</h4>
+          <pre class="demo-terminal" aria-label="Results at a glance, from the repo README (self-reported lab results)"><code>155 real mixed files, 40 needing GPU OCR   155 of 155 queryable in 43 s, 0 failures   Aug 27, 2026
+1,000 small text files                     queryable in 115 s, 0 failures           Aug 26, 2026
+GPU OCR capacity, 8 GB GPU                 defaults ran out of memory; 2 workers
+                                           passed 100 of 100                         Aug 27, 2026
+Read-side demo walkthrough                 8 of 8 steps, 19 assertions, 0 failures  Aug 23, 2026
+December 2026 reinstall                    backup restore, 0 differences over
+                                           2,454 files                              Dec 12-21, 2026</code></pre>
+        </div>
+      </section>
+
+      <section id="try-it" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try it yourself</p>
+          <h2>Any machine with git and sha256sum.</h2>
+        </div>
+        <pre class="demo-terminal" aria-label="Commands to run it yourself"><code>git clone https://github.com/qmcclellan/starkgrid-core-results.git
+cd starkgrid-core-results
+sha256sum -c SHA256SUMS
+bash scripts/public-safety-scan.sh</code></pre>
+      </section>
+
+      <section class="section container compact-section">
+        <p class="eyebrow">What this demo does not show</p>
+        <h2>Limits, stated plainly.</h2>
+        <ul class="check-list caveat-list">
+          <li>You can check that the files are unchanged, but you can&#x27;t rerun the tests without the private Core code.</li>
+          <li>These are single-server lab results run by me, not production service levels.</li>
+          <li>Each results page in the repo lists its own limits.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>&copy; 2026 Quentin McClellan. Public portfolio export.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="starkgrid.html">StarkGrid</a>
+          <a href="gameq.html">GameQ</a>
+          <a href="forge.html">Forge</a>
+          <a href="iceman.html">Iceman Apps</a>
+          <a href="demos.html">Demos</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
